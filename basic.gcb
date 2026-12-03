@@ -1,1 +1,112 @@
+''''''''''''''''''''''''''
+' Program: Basic Sumo Bot Algorithm
+' Author: Aris C.
+' Description: A basic program to prepare a sumo bot to fight. Made for a Gr. 11 Tech Course.
+''''''''''''''''''''''''''
 
+' CHIP SETUP
+#Chip 16f15323, 32
+#Option Explicit
+
+‘ CONFIGURE LINE DETECTION INPUT
+#define	Line_Detect	PortA.0	' RA0 on pin 13
+Dir Line_Detect In
+
+Dir Line_Detect In
+INLVLA0 = 0	‘ RA0 TTL input voltage levels
+
+
+
+‘ CONFIGURE BOT DETECTION INPUT
+#define	Bot_Detect		PortA.1	' RA1 on pin 12
+Dir Bot_Detect In
+
+‘ CONFIGURE OUTPUTS
+
+' Define variable names for motor pins
+#define	Motor_Left_Fwd	PortC.0		‘ RC0 on pin 15
+#define	Motor_Left_Rev	PortC.1		‘ RC1 on pin 16
+#define	Motor_Right_Fwd	PortC.2		‘ RC2 on pin 17
+#define	Motor_Right_Rev	PortC.3		‘ RC3 on pin 18
+
+‘ Set pin direction as output
+Dir Motor_Left_Fwd Out
+Dir Motor_Left_Rev Out
+Dir Motor_Right_Fwd Out
+Dir Motor_Right_Rev Out
+
+‘ always set an initial value for variables
+Motor_Left_Fwd = 0
+Motor_Left_Rev = 0
+Motor_Right_Fwd = 0
+Motor_Right_Rev = 0
+
+
+‘ SUBROUTINE DEFINITIONS
+
+' stop movement
+Sub Stop_Moving ()
+  Motor_Right_Rev = 0
+  Motor_Right_Fwd = 0
+  Motor_Left_Rev = 0
+  Motor_Left_Fwd = 0 
+End Sub
+
+‘ move forward
+Sub Move_Forward (Time)
+  Motor_Left_Fwd = 1
+  Motor_Left_Rev = 0
+  Motor_Right_Fwd = 1
+  Motor_Right_Rev = 0
+  Wait Time ms
+
+  Stop_Movement
+End Sub
+
+‘ move backward
+Sub Move_Backward (Time)
+    Motor_Left_Fwd = 0
+    Motor_Left_Rev = 1
+    Motor_Right_Fwd = 0
+    Motor_Right_Rev = 1
+    Wait Time ms
+
+    Stop_Movement
+End Sub
+
+Sub Rotate(Direction, Time)
+  If Direction = "Left" Then
+    Motor_Right_Rev = 0
+    Motor_Right_Fwd = 1
+    Motor_Left_Rev = 1
+    Motor_Left_Fwd = 0
+    Wait Time ms
+
+    Stop_Movement
+  Else If Direction = "Right Then
+    Motor_Right_Rev = 1 
+    Motor_Right_Fwd = 0
+    Motor_Left_Rev = 0
+    Motor_Left_Fwd = 1
+    Wait Time ms
+
+    Stop_Movement
+  Else
+    Exit Sub
+
+End Sub
+
+
+‘ MAIN EXECUTION LOOP
+Do Forever
+    If Line_Detect = 1 Then
+      Move_Backward 1000
+    Else
+      Do While Bot_Detect = 0
+        Rotate Left 1000
+        Rotate Right 1000
+      Loop
+
+      Move_Forward 1000
+
+Loop
