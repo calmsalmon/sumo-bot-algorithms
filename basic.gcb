@@ -15,8 +15,6 @@ Dir Line_Detect In
 Dir Line_Detect In
 INLVLA0 = 0	‘ RA0 TTL input voltage levels
 
-
-
 ‘ CONFIGURE BOT DETECTION INPUT
 #define	Bot_Detect		PortA.1	' RA1 on pin 12
 Dir Bot_Detect In
@@ -34,6 +32,9 @@ Dir Motor_Left_Fwd Out
 Dir Motor_Left_Rev Out
 Dir Motor_Right_Fwd Out
 Dir Motor_Right_Rev Out
+
+' Set up interrupts
+On Interrupt ExtInt0 Call Move_Backwards
 
 ‘ always set an initial value for variables
 Motor_Left_Fwd = 0
@@ -64,12 +65,12 @@ Sub Move_Forward (Time)
 End Sub
 
 ‘ move backward
-Sub Move_Backward (Time)
+Sub Move_Backward ()
     Motor_Left_Fwd = 0
     Motor_Left_Rev = 1
     Motor_Right_Fwd = 0
     Motor_Right_Rev = 1
-    Wait Time ms
+    Wait 200 ms
 
     Stop_Movement
 End Sub
