@@ -1,0 +1,2 @@
+# Detects Great Cow Basic as FreeBasic language
+*.gcb linguist-language=FreeBasic
