@@ -33,8 +33,12 @@ Dir Motor_Left_Rev Out
 Dir Motor_Right_Fwd Out
 Dir Motor_Right_Rev Out
 
+
 ' Set up interrupts
-On Interrupt ExtInt0 Call Move_Backwards
+IOCAP.0 = 1
+IOCAP.1 = 1
+
+On Interrupt PortAChange Call HandleLogic
 
 ‘ always set an initial value for variables
 Motor_Left_Fwd = 0
@@ -54,12 +58,12 @@ Sub Stop_Moving ()
 End Sub
 
 ‘ move forward
-Sub Move_Forward (Time)
+Sub Move_Forward ()
   Motor_Left_Fwd = 1
   Motor_Left_Rev = 0
   Motor_Right_Fwd = 1
   Motor_Right_Rev = 0
-  Wait Time ms
+  Wait 200 ms
 
   Stop_Movement
 End Sub
@@ -73,6 +77,19 @@ Sub Move_Backward ()
     Wait 200 ms
 
     Stop_Movement
+End Sub
+
+Sub Hangle_Logic ()
+  If Line_Detect = 0 Then
+    Move_Backward
+  End If
+
+  If Bot_Detect = 0 Then
+    Move_Forward
+  End If
+
+  IOCAP.0 = 0
+  IOCAP.1 = 0
 End Sub
 
 Sub Rotate(Direction, Time)
@@ -100,14 +117,8 @@ End Sub
 
 ‘ MAIN EXECUTION LOOP
 Do Forever
-    If Line_Detect = 1 Then
-      Move_Backward 1000
-    Else
       Do While Bot_Detect = 0
         Rotate Left 1000
         Rotate Right 1000
       Loop
-
-      Move_Forward 1000
-
 Loop
