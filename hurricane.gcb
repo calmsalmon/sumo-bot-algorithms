@@ -20,6 +20,8 @@ INLVLA0 = 0	‘ RA0 TTL input voltage levels
 #define	Bot_Detect		PortA.1	' RA1 on pin 12
 Dir Bot_Detect In
 
+Randomize PORTA
+
 ‘ CONFIGURE OUTPUTS
 
 ' Define variable names for motor pins
@@ -47,12 +49,12 @@ Do Forever
   Motor_Right_Fwd = 1
   Motor_Left_Rev = 1
   Motor_Left_Fwd = 0
-  Wait 2000 ms
+  Wait Random s
 
   ' Turn Right
   Motor_Right_Rev = 1 
   Motor_Right_Fwd = 0
   Motor_Left_Rev = 0
   Motor_Left_Fwd = 1
-  Wait 2000 ms
+  Wait Random s
 Loop
