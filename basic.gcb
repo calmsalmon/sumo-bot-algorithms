@@ -16,23 +16,29 @@ Dir Line_Detect In
 INLVLA0 = 0	‘ RA0 TTL input voltage levels
 
 ‘ CONFIGURE BOT DETECTION INPUT
-#define	Bot_Detect		PortA.1	' RA1 on pin 12
+#define	Bot_Detect		PortA.4	' RA1 on pin 12
 Dir Bot_Detect In
+
+' Set up PWM
+HPWM 3, 38, 128, 2     'HPWM channel, PWM_Freq [kHz], PWM_Duty [0..255], timer
+PWMOn 3
+StartTimer 2
+RC1PPS = 0x03 ' PWM3 --> RC1
+Dir PortC.1  Out
 
 ‘ CONFIGURE OUTPUTS
 
 ' Define variable names for motor pins
-#define	Motor_Left_Fwd	PortC.0		‘ RC0 on pin 15
-#define	Motor_Left_Rev	PortC.1		‘ RC1 on pin 16
-#define	Motor_Right_Fwd	PortC.2		‘ RC2 on pin 17
-#define	Motor_Right_Rev	PortC.3		‘ RC3 on pin 18
+#define	Motor_Left_Fwd	PortC.2		‘ RC0 on pin 15
+#define	Motor_Left_Rev	PortC.3		‘ RC1 on pin 16
+#define	Motor_Right_Fwd	PortC.4		‘ RC2 on pin 17
+#define	Motor_Right_Rev	PortC.5		‘ RC3 on pin 18
 
 ‘ Set pin direction as output
 Dir Motor_Left_Fwd Out
 Dir Motor_Left_Rev Out
 Dir Motor_Right_Fwd Out
 Dir Motor_Right_Rev Out
-
 
 ' Set up interrupts
 IOCAP.0 = 1
