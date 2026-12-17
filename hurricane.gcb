@@ -16,10 +16,7 @@ Dir Line_Detect In
 Dir Line_Detect In
 INLVLA0 = 0	‘ RA0 TTL input voltage levels
 
-‘ CONFIGURE BOT DETECTION INPUT
-#define	Bot_Detect		PortA.1	' RA1 on pin 12
-Dir Bot_Detect In
-
+' Set Randomize to PORTA
 Randomize PORTA
 
 ‘ CONFIGURE OUTPUTS
